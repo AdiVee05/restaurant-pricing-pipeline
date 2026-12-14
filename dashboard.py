@@ -121,6 +121,8 @@ if (page == "Price history"):
 
     if (avg_e <= -1):
         st.write("**Read:** customers push back on price for this one. Each increase cost more orders than it was worth.")
+    elif (avg_e <= -0.5):
+        st.write("**Read:** orders drop after each increase, but not enough to cancel out the higher price, so revenue about breaks even.")
     else:
         st.write("**Read:** people keep buying this even as the price climbs, so increases mostly turned into revenue.")
 
