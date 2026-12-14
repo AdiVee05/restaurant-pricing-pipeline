@@ -135,7 +135,8 @@ if (page == "Price history"):
 #### simulator page
 elif (page == "Simulator"):
     label(f"Simulator · PLU {PLU}")
-    st.title(f"What if we changed the price of {item['name']}?")
+    st.title("What if the price changed?")
+    st.write(f"**{item['name']}** at store {store.split()[0]}")
     st.write("Slide to a price change. The projection uses how customers reacted to this item's past price changes.")
 
     pct = st.slider("Price change (%)", -30, 30, 10)
@@ -181,7 +182,8 @@ elif (page == "Notes"):
         "planted": [-1.2, -1.0, -0.8, -0.5, -0.3],
         "measured": [-0.98, -0.67, -0.75, -0.46, -0.24], ## from compare_categories(1)
     })
-    st.dataframe(check, hide_index=True)
+    check = check.set_index("category")
+    st.table(check.style.format("{:.2f}"))
     st.caption("Measured at store #6571. Every category comes out negative and in nearly the right order. "
                "Sandwich and tenders swap because each store only has one or two of them.")
 
