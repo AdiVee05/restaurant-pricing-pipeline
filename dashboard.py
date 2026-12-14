@@ -108,8 +108,9 @@ if (page == "Price history"):
     fig.add_scatter(x=price_x, y=price_y, name="Price", mode="lines",
                     line_shape="hv", line_width=2.5, line_color=RED, secondary_y=True)  ## hv = steps not slopes
     fig.update_yaxes(title_text="orders / month", showgrid=False, secondary_y=False)
-    fig.update_yaxes(title_text="price", tickprefix="$", tickformat=".0f", dtick=1,
-                    range=[first_price*0.9, last_price*1.05],  ## a little room above and below the line
+    fig.update_yaxes(title_text="price", tickprefix="$", tickformat=".2f",
+                    tickmode="auto", nticks=6,  ## let plotly pick clean steps for cheap and expensive items
+                    range=[first_price*0.9, last_price*1.05],
                     gridcolor=GRID, secondary_y=True)
     fig.update_xaxes(showgrid=False)
     fig.update_layout(height=420, margin=dict(t=30, b=10, l=10, r=10),
