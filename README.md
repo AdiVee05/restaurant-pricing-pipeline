@@ -14,9 +14,24 @@ I figured it would go badly, since people notice when prices jump. I wanted to s
 
 ## The answer: it depends on the item
 
-| Burger: price up 67%, orders drop | Soda: price up XX%, orders barely move |
+Both prices went up about the same amount. Customers reacted completely differently.
+
+| Burger: price up 67% | Soda: price up 64% |
 |:---:|:---:|
 | ![Burger](docs/burger.png) | ![Soda](docs/soda.png) |
+| Orders fell from ~100 to ~50 a month | Orders stayed around 90 a month |
+| **Elasticity -0.98:** revenue about breaks even | **Elasticity -0.20:** raising it mostly makes money |
+
+## How to read elasticity
+
+| Elasticity | What happens when the price goes up | Example |
+|---|---|---|
+| 0 to -0.5 | Customers barely react, revenue goes up | Soda, fries |
+| -0.5 to -1 | Orders drop, but revenue still holds | |
+| around -1 | Lost orders cancel out the higher price | Burger |
+| below -1 | Customers leave, revenue goes down | |
+
+`elasticity = % change in daily sales ÷ % change in price`
 
 ## How it works
 
@@ -30,9 +45,9 @@ flowchart LR
 ```
 
 - **Data:** Faker for store locations, plus my own logic for the menu, PLUs, costs, and price increases
-- **SQL:** tables linked by foreign keys, queried with `JOIN`s and `GROUP BY`s
-- **Blob:** an untouched copy of each day's raw data, separate from the clean SQL version
-- **Analysis:** elasticity = % change in daily sales ÷ % change in price
+- **SQL:** 5 tables linked by foreign keys, queried with `JOIN`s and `GROUP BY`s
+- **Blob:** an untouched copy of each day's raw sales, separate from the clean SQL version
+- **API:** elasticity per price change, category comparisons, and a revenue simulator
 
 ## Does the math work?
 
@@ -46,7 +61,8 @@ The data is fake, so I planted a price sensitivity per category and checked if t
 | Fries | `█████` -0.50 | `█████` -0.46 |
 | Drink | `███` -0.30 | `██` -0.24 |
 
-All negative, nearly in order. Longer bar = more price-sensitive.
+All negative and nearly in order. Single price changes can be noisy (one soda change even came out
+slightly positive), so I judge each item by its average across all four changes.
 
 ## What broke
 
