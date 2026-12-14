@@ -1,7 +1,14 @@
 [theme]
-base = "dark"
-primaryColor = "#F25C2E"
-backgroundColor = "#14161A"
-secondaryBackgroundColor = "#1F232A"
-textColor = "#EDEDED"
+base = "light"
+primaryColor = "#B3261E"
+backgroundColor = "#F4F1EA"
+secondaryBackgroundColor = "#EAE4D8"
+textColor = "#1B1B1B"
 font = "sans serif"
+headingFont = "monospace"
+codeFont = "monospace"
+baseRadius = "none"
+borderColor = "#1B1B1B"
+showSidebarBorder = true
+[client]
+toolbarMode = "viewer"
